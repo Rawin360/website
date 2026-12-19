@@ -1,0 +1,18 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Tooling
+node_modules/
+test-results/
+playwright-report/
+*.log
+
+# Secrets never go to git
+.env
+.env.*
+*.pem
+*.key
