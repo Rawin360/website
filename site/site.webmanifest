@@ -1,0 +1,17 @@
+{
+  "name": "راوین ۳۶۰",
+  "short_name": "راوین",
+  "description": "کسب‌وکارتان را هوشمند ببینید؛ ۳۶۰ درجه.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#18181B",
+  "theme_color": "#18181B",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
