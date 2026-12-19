@@ -42,7 +42,14 @@
       "alternateName": "Rawin360",
       "url": "https://rawin360.ir/",
       "logo": "https://rawin360.ir/assets/icons/icon-512.png",
-      "slogan": "کسب‌وکارتان را هوشمند ببینید؛ ۳۶۰ درجه."
+      "slogan": "کسب‌وکارتان را هوشمند ببینید؛ ۳۶۰ درجه.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+98-913-432-0332",
+        "contactType": "sales",
+        "areaServed": "IR",
+        "availableLanguage": "fa"
+      }
     },
     {
       "@type": "WebSite",
@@ -89,7 +96,7 @@
   --unified-bg: #9a6bf224;  --unified-ink: #5b34b8;
   --modern-bg: #ec5b9224;   --modern-ink: #a02459;
   --focus: #4f7bf7;
-  --block: #18181b; --block-ink: #fafafa;
+  --block: #18181b; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
   --font: "Vazirmatn", Tahoma, sans-serif;
   --wrap: 1120px;
   --gutter: max(16px, env(safe-area-inset-right), env(safe-area-inset-left));
@@ -105,7 +112,7 @@
   --unified-bg: #b08bff29;  --unified-ink: #d6c3ff;
   --modern-bg: #f27aa829;   --modern-ink: #fabdd5;
   --focus: #6c93ff;
-  --block: #27272a; --block-ink: #fafafa;
+  --block: #27272a; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -119,7 +126,7 @@
     --unified-bg: #b08bff29;  --unified-ink: #d6c3ff;
     --modern-bg: #f27aa829;   --modern-ink: #fabdd5;
     --focus: #6c93ff;
-    --block: #27272a; --block-ink: #fafafa;
+    --block: #27272a; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
     color-scheme: dark;
   }
   .dark { --bg: #101012; --canvas: #0b0b0d; }
@@ -230,6 +237,18 @@ svg { display: block; }
 .more-block .mods li::before { background: transparent; border: 2px solid var(--ink-2); }
 .note { margin-top: 28px; max-width: 70ch; color: var(--ink-2); }
 
+/* Contact: one person, one number, the button is the number itself. */
+.contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.person { padding: 36px; border-radius: 20px; background: var(--block); color: var(--block-ink); }
+.person-name { font-size: 24px; font-weight: 800; line-height: 1.6; }
+.person-role { color: var(--block-ink-2); }
+.phone { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 24px; padding: 0 24px; border-radius: 12px;
+  background: var(--block-ink); color: var(--block); font-size: 24px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.phone:hover { opacity: .88; }
+.phone svg { width: 22px; height: 22px; flex: none; }
+.foot-phone { color: var(--ink-2); text-decoration: none; }
+.foot-phone:hover { color: var(--ink); text-decoration: underline; }
+
 /* ---------------------------------------------------------------- footer */
 .foot { background: var(--bg); color: var(--ink); padding-block: 48px max(48px, env(safe-area-inset-bottom)); }
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
@@ -249,6 +268,7 @@ svg { display: block; }
   .letters-ring { width: min(80vw, 300px); }
   .commit { grid-template-columns: minmax(0, 1fr); }
   .scope { grid-template-columns: minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .section { padding-block: 72px; }
 }
 @media (width <= 560px) {
@@ -273,6 +293,7 @@ svg { display: block; }
       <a href="#principles">پنج اصل</a>
       <a href="#commitments">پایبندی‌ها</a>
       <a href="#scope">خدمات مالی</a>
+      <a href="#contact">تماس و مشاوره</a>
     </nav>
   </div>
 
@@ -281,8 +302,8 @@ svg { display: block; }
       <h1>کسب‌وکارتان را هوشمند ببینید؛ <span class="deg">۳۶۰ درجه.</span></h1>
       <p class="lead">راوین ۳۶۰ نرم‌افزار خدمات مالی تحت وب است. هر شرکت با ماژول‌هایی که لازم دارد شروع می‌کند و با رشد کارش، بخش‌های دیگر را به همان سامانه می‌افزاید.</p>
       <div class="actions">
-        <a class="btn" href="#principles">پنج اصل راوین</a>
-        <a class="link" href="#scope">خدمات مالی راوین</a>
+        <a class="btn" href="#contact">تماس و مشاوره</a>
+        <a class="link" href="#principles">پنج اصل راوین</a>
       </div>
     </div>
     <div class="hero-ring">
@@ -370,6 +391,19 @@ svg { display: block; }
       <p class="note">این بخش‌ها مرحله‌به‌مرحله عرضه می‌شوند. ماژول‌های فعال هر شرکت را لایسنس همان شرکت تعیین می‌کند.</p>
     </div>
   </section>
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <h2 id="contact-title">تماس و مشاوره</h2>
+        <p class="intro">برای آشنایی با راوین ۳۶۰ و مشاوره درباره‌ی نیازهای مالی کسب‌وکارتان، با حامد صالحی تماس بگیرید.</p>
+      </div>
+      <div class="person">
+        <p class="person-name">حامد صالحی</p>
+        <p class="person-role">مشاور ارشد مالی</p>
+        <a class="phone" href="tel:+989134320332" dir="ltr" aria-label="تماس با حامد صالحی، ۰۹۱۳ ۴۳۲ ۰۳۳۲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>۰۹۱۳&nbsp;۴۳۲&nbsp;۰۳۳۲</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot dark">
@@ -388,6 +422,7 @@ svg { display: block; }
   </div>
   <div class="wrap">
     <p class="slogan">© ۱۴۰۵ راوین ۳۶۰</p>
+    <p class="slogan">تماس و مشاوره: <a class="foot-phone" href="tel:+989134320332" dir="ltr">۰۹۱۳&nbsp;۴۳۲&nbsp;۰۳۳۲</a></p>
   </div>
 </footer>
 </body>
