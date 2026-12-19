@@ -45,6 +45,7 @@
       "slogan": "کسب‌وکارتان را هوشمند ببینید؛ ۳۶۰ درجه.",
       "contactPoint": {
         "@type": "ContactPoint",
+        "name": "دکتر حامد صالحی",
         "telephone": "+98-913-432-0332",
         "contactType": "sales",
         "areaServed": "IR",
@@ -160,7 +161,7 @@ svg { display: block; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 22px; }
 .brand .mark { width: 34px; height: 34px; }
 .nav { display: flex; gap: 4px; font-size: 15px; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; white-space: nowrap; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
 .nav a:hover { color: var(--ink); background: #ffffff12; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 48px; padding-block: 56px 104px; }
@@ -189,6 +190,24 @@ svg { display: block; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes core { to { opacity: 1; transform: none; } }
 
+/* The star at the centre of the mark is AI. A light behind it, mixed from the five arc colours in their places
+   on the ring, says that the intelligence draws on all five. The mark itself is left as it is. */
+.glow { position: relative; isolation: isolate; }
+.glow::before { content: ""; position: absolute; inset: 27%; z-index: -1; border-radius: 50%;
+  background: conic-gradient(from 36deg, var(--solution), var(--secure), var(--web), var(--unified), var(--modern), var(--solution));
+  filter: blur(30px); opacity: .5; }
+.glow::after { content: ""; position: absolute; inset: 38%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff59, #ffffff00); }
+@media (prefers-reduced-motion: no-preference) {
+  .glow::before { animation: breathe 4.5s ease-in-out infinite alternate; }
+  .hero-ring.glow::before { opacity: 0; animation: glow-in .8s ease-out 1.2s forwards, breathe 4.5s ease-in-out 2s infinite alternate; }
+}
+@keyframes breathe { from { opacity: .35; transform: scale(.9); } to { opacity: .6; transform: scale(1.08); } }
+@keyframes glow-in { to { opacity: .5; } }
+.ring-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; color: var(--ink-2); font-size: 15px; text-decoration: none; }
+.ring-note:hover { color: var(--ink); }
+.ring-note svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
+
 /* ---------------------------------------------------------------- sections */
 .section { padding-block: 104px; }
 .section + .section { border-top: 1px solid var(--line); }
@@ -214,6 +233,22 @@ svg { display: block; }
 .principles:has(.plist li:hover) .letters-ring .arc, .principles:has(.plist li:hover) .letters-ring text { opacity: .18; }
 .principles:has(.p1:hover) :is(.a1, .t1), .principles:has(.p2:hover) :is(.a2, .t2), .principles:has(.p3:hover) :is(.a3, .t3),
 .principles:has(.p4:hover) :is(.a4, .t4), .principles:has(.p5:hover) :is(.a5, .t5) { opacity: 1 !important; stroke-width: 12; }
+
+/* AI: the star of the mark, large, beside what it is meant to do in each of the five principles. */
+.ai { background: var(--bg); color: var(--ink); }
+.ai-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--ink-2); font-size: 15px; font-weight: 500; }
+.eyebrow svg { width: 16px; height: 16px; fill: var(--ink); }
+.ai h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3rem); text-wrap: balance; }
+.ai-lead { margin-top: 18px; max-width: 56ch; color: var(--ink-2); font-size: 19px; line-height: 2; }
+.ai-lead + .ai-lead { margin-top: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.chips li { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; font-weight: 700; }
+.chips li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%;
+  background: conic-gradient(from 36deg, var(--solution), var(--secure), var(--web), var(--unified), var(--modern), var(--solution)); }
+.ai .actions { margin-top: 32px; }
+.ai-visual { justify-self: center; width: min(100%, 420px); aspect-ratio: 1; }
+.ai-visual .mark { width: 100%; height: 100%; }
 
 /* Commitments: four statements in a quiet two-column grid, ruled, not boxed. */
 .commit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin-top: 48px; }
@@ -250,8 +285,9 @@ svg { display: block; }
 .foot-phone:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------------------------------------------------------------- footer */
-.foot { background: var(--bg); color: var(--ink); padding-block: 48px max(48px, env(safe-area-inset-bottom)); }
-.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.foot { background: var(--bg); color: var(--ink); padding-block: 56px max(32px, env(safe-area-inset-bottom)); }
+.foot-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px; }
+.foot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .foot-brand { display: flex; align-items: center; gap: 14px; }
 .foot-brand .mark { width: 40px; height: 40px; }
 .foot-brand .wordmark { font-size: 24px; }
@@ -269,12 +305,18 @@ svg { display: block; }
   .commit { grid-template-columns: minmax(0, 1fr); }
   .scope { grid-template-columns: minmax(0, 1fr); }
   .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ai-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ai-visual { width: min(72vw, 300px); grid-row: 1; }
   .section { padding-block: 72px; }
+}
+@media (width <= 720px) {
+  .nav { display: none; }
 }
 @media (width <= 560px) {
   body { font-size: 16px; }
-  .nav { display: none; }
-  .lead { font-size: 17px; }
+  .foot-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .foot-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .lead, .ai-lead { font-size: 17px; }
   .core-block, .more-block { padding: 24px; }
   .plist li { padding-inline: 8px; }
 }
@@ -291,6 +333,7 @@ svg { display: block; }
     </a>
     <nav class="nav" aria-label="بخش‌های صفحه">
       <a href="#principles">پنج اصل</a>
+      <a href="#ai">هوش مصنوعی</a>
       <a href="#commitments">پایبندی‌ها</a>
       <a href="#scope">خدمات مالی</a>
       <a href="#contact">تماس و مشاوره</a>
@@ -306,8 +349,11 @@ svg { display: block; }
         <a class="link" href="#principles">پنج اصل راوین</a>
       </div>
     </div>
-    <div class="hero-ring">
-      <svg class="mark" viewBox="0 0 96 96" role="img" aria-label="نشان راوین: حلقه‌ای از پنج رنگ، یک رنگ برای هر اصل"><path class="arc a1" pathLength="1" d="M50.5 12.1 A36 36 0 0 1 81.4 34.5"/><path class="arc a2" pathLength="1" d="M82.9 39.3 A36 36 0 0 1 71.1 75.6"/><path class="arc a3" pathLength="1" d="M67.1 78.5 A36 36 0 0 1 28.9 78.5"/><path class="arc a4" pathLength="1" d="M24.9 75.6 A36 36 0 0 1 13.1 39.3"/><path class="arc a5" pathLength="1" d="M14.6 34.5 A36 36 0 0 1 45.5 12.1"/><path class="core" d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg>
+    <div>
+    <div class="hero-ring glow">
+      <svg class="mark" viewBox="0 0 96 96" role="img" aria-label="نشان راوین: حلقه‌ای از پنج رنگ، یک رنگ برای هر اصل، و ستاره‌ای در مرکز که هوش مصنوعی است"><path class="arc a1" pathLength="1" d="M50.5 12.1 A36 36 0 0 1 81.4 34.5"/><path class="arc a2" pathLength="1" d="M82.9 39.3 A36 36 0 0 1 71.1 75.6"/><path class="arc a3" pathLength="1" d="M67.1 78.5 A36 36 0 0 1 28.9 78.5"/><path class="arc a4" pathLength="1" d="M24.9 75.6 A36 36 0 0 1 13.1 39.3"/><path class="arc a5" pathLength="1" d="M14.6 34.5 A36 36 0 0 1 45.5 12.1"/><path class="core" d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg>
+    </div>
+    <a class="ring-note" href="#ai"><svg viewBox="31 31 34 34" aria-hidden="true" focusable="false"><path d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg><span>پنج کمان، پنج اصل؛ ستاره‌ی وسط، هوش مصنوعی</span></a>
     </div>
   </div>
 </header>
@@ -316,7 +362,7 @@ svg { display: block; }
   <section class="section" id="principles" aria-labelledby="principles-title">
     <div class="wrap">
       <h2 id="principles-title">پنج حرف، پنج اصل</h2>
-      <p class="intro">نام راوین از حرف اول پنج اصلی ساخته شده که محصول را با آن‌ها می‌سازیم. هر رنگِ حلقه‌ی نشان هم یکی از همین اصل‌هاست.</p>
+      <p class="intro">نام راوین از حرف اول پنج اصلی ساخته شده که محصول را با آن‌ها می‌سازیم. هر رنگِ حلقه‌ی نشان هم یکی از همین اصل‌هاست و ستاره‌ی وسط، هوش مصنوعی.</p>
       <div class="principles">
         <svg class="letters-ring mark" viewBox="-8 -8 112 112" aria-hidden="true" focusable="false">
           <path class="arc a1" d="M50.5 12.1 A36 36 0 0 1 81.4 34.5"/><path class="arc a2" d="M82.9 39.3 A36 36 0 0 1 71.1 75.6"/><path class="arc a3" d="M67.1 78.5 A36 36 0 0 1 28.9 78.5"/><path class="arc a4" d="M24.9 75.6 A36 36 0 0 1 13.1 39.3"/><path class="arc a5" d="M14.6 34.5 A36 36 0 0 1 45.5 12.1"/><path class="core" d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/>
@@ -329,6 +375,28 @@ svg { display: block; }
           <li class="p4"><span class="letter l4" aria-hidden="true">ی</span><div><h3>یکپارچه</h3><p>از خدمات مالی تا ERP و CRM، در یک سامانه</p></div></li>
           <li class="p5"><span class="letter l5" aria-hidden="true">ن</span><div><h3>نوین</h3><p>با نگرشی به آینده</p></div></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ai dark" id="ai" aria-labelledby="ai-title">
+    <div class="wrap ai-grid">
+      <div>
+        <p class="eyebrow"><svg viewBox="31 31 34 34" aria-hidden="true" focusable="false"><path d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg><span>ستاره‌ی وسط نشان</span></p>
+        <h2 id="ai-title">هوش مصنوعی، هسته‌ی راوین</h2>
+        <p class="ai-lead">ستاره‌ی مرکز نشان راوین نماد همین هوش است. ما راوین را بر پایه‌ی هوش مصنوعی و تحلیل داده پیش می‌بریم تا داده‌های مالی کسب‌وکارتان به دیدی دقیق و به‌موقع برای تصمیم‌گیری تبدیل شود.</p>
+        <ul class="chips">
+          <li>هوش مصنوعی</li>
+          <li>تحلیل داده</li>
+          <li>تصمیم‌سازی داده‌محور</li>
+        </ul>
+        <p class="ai-lead">هر سازمان داده‌ها، فرایندها و پرسش‌های خودش را دارد. برای آشنایی با ویژگی‌های راوین و جایگاه هوش مصنوعی و تحلیل داده در کسب‌وکار شما، با دکتر حامد صالحی، مشاور ارشد مالی، مشاوره‌ی مستقیم داشته باشید.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">مشاوره‌ی مستقیم با دکتر صالحی</a>
+        </div>
+      </div>
+      <div class="ai-visual glow">
+        <svg class="mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="arc a1" d="M50.5 12.1 A36 36 0 0 1 81.4 34.5"/><path class="arc a2" d="M82.9 39.3 A36 36 0 0 1 71.1 75.6"/><path class="arc a3" d="M67.1 78.5 A36 36 0 0 1 28.9 78.5"/><path class="arc a4" d="M24.9 75.6 A36 36 0 0 1 13.1 39.3"/><path class="arc a5" d="M14.6 34.5 A36 36 0 0 1 45.5 12.1"/><path class="core" d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg>
       </div>
     </div>
   </section>
@@ -395,19 +463,19 @@ svg { display: block; }
     <div class="wrap contact">
       <div>
         <h2 id="contact-title">تماس و مشاوره</h2>
-        <p class="intro">برای آشنایی با راوین ۳۶۰ و مشاوره درباره‌ی نیازهای مالی کسب‌وکارتان، با حامد صالحی تماس بگیرید.</p>
+        <p class="intro">برای آشنایی با راوین ۳۶۰ و مشاوره درباره‌ی نیازهای مالی کسب‌وکارتان، با دکتر حامد صالحی تماس بگیرید.</p>
       </div>
       <div class="person">
-        <p class="person-name">حامد صالحی</p>
+        <p class="person-name">دکتر حامد صالحی</p>
         <p class="person-role">مشاور ارشد مالی</p>
-        <a class="phone" href="tel:+989134320332" dir="ltr" aria-label="تماس با حامد صالحی، ۰۹۱۳ ۴۳۲ ۰۳۳۲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>۰۹۱۳&nbsp;۴۳۲&nbsp;۰۳۳۲</span></a>
+        <a class="phone" href="tel:+989134320332" dir="ltr" aria-label="تماس با دکتر حامد صالحی، ۰۹۱۳ ۴۳۲ ۰۳۳۲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>۰۹۱۳&nbsp;۴۳۲&nbsp;۰۳۳۲</span></a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="foot dark">
-  <div class="wrap">
+  <div class="wrap foot-main">
     <div class="foot-brand">
       <svg class="mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="a1" d="M50.5 12.1 A36 36 0 0 1 81.4 34.5"/><path class="a2" d="M82.9 39.3 A36 36 0 0 1 71.1 75.6"/><path class="a3" d="M67.1 78.5 A36 36 0 0 1 28.9 78.5"/><path class="a4" d="M24.9 75.6 A36 36 0 0 1 13.1 39.3"/><path class="a5" d="M14.6 34.5 A36 36 0 0 1 45.5 12.1"/><path class="core" d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg>
       <div>
@@ -421,8 +489,10 @@ svg { display: block; }
     </p>
   </div>
   <div class="wrap">
-    <p class="slogan">© ۱۴۰۵ راوین ۳۶۰</p>
-    <p class="slogan">تماس و مشاوره: <a class="foot-phone" href="tel:+989134320332" dir="ltr">۰۹۱۳&nbsp;۴۳۲&nbsp;۰۳۳۲</a></p>
+    <div class="foot-meta">
+      <p class="slogan">تماس و مشاوره: <a class="foot-phone" href="tel:+989134320332" dir="ltr">۰۹۱۳&nbsp;۴۳۲&nbsp;۰۳۳۲</a></p>
+      <p class="slogan">© ۱۴۰۵ راوین ۳۶۰</p>
+    </div>
   </div>
 </footer>
 </body>
