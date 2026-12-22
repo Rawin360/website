@@ -35,7 +35,10 @@ jobs:
           node-version: 22
 
       - name: Validate HTML
-        run: npx --yes html-validate@9.4.0 site/*.html
+        run: npx --yes html-validate@9.4.0 "site/**/*.html"
+
+      - name: Check links, sitemap and head tags
+        run: python3 tools/check-site.py
 
       - uses: actions/configure-pages@v5
 
