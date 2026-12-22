@@ -1,0 +1,150 @@
+/* Shared by every page: font, brand tokens, header, buttons, sections, contact, footer.
+   What only one page needs stays with that page (index.html) or in features.css. */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/assets/fonts/vazirmatn-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Brand tokens, from the app (docs/brand, ui.css). Raw brand colours are for the mark and dots; coloured text uses the *-ink tokens. */
+:root {
+  --solution: #4f7bf7; --secure: #2fb57a; --web: #f5904b; --unified: #9a6bf2; --modern: #ec5b92; --core: #18181b;
+  --bg: #ffffff; --canvas: #f7f7f8; --line: #e4e4e7; --line-strong: #d4d4d8;
+  --ink: #18181b; --ink-2: #52525b;
+  --solution-bg: #4f7bf721; --solution-ink: #2747a8;
+  --secure-bg: #2fb57a21;   --secure-ink: #17694a;
+  --web-bg: #f5904b26;      --web-ink: #93460f;
+  --unified-bg: #9a6bf224;  --unified-ink: #5b34b8;
+  --modern-bg: #ec5b9224;   --modern-ink: #a02459;
+  --focus: #4f7bf7;
+  --block: #18181b; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
+  --font: "Vazirmatn", Tahoma, sans-serif;
+  --wrap: 1120px;
+  --gutter: max(16px, env(safe-area-inset-right), env(safe-area-inset-left));
+  color-scheme: light;
+}
+.dark {
+  --solution: #6c93ff; --secure: #3ccb8b; --web: #f8a06a; --unified: #b08bff; --modern: #f27aa8; --core: #ffffff;
+  --bg: #18181b; --canvas: #101012; --line: #2b2b30; --line-strong: #3f3f46;
+  --ink: #fafafa; --ink-2: #b8b8c0;
+  --solution-bg: #6c93ff29; --solution-ink: #b5c8ff;
+  --secure-bg: #3ccb8b24;   --secure-ink: #8fe6bd;
+  --web-bg: #f8a06a24;      --web-ink: #fcc9a8;
+  --unified-bg: #b08bff29;  --unified-ink: #d6c3ff;
+  --modern-bg: #f27aa829;   --modern-ink: #fabdd5;
+  --focus: #6c93ff;
+  --block: #27272a; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --solution: #6c93ff; --secure: #3ccb8b; --web: #f8a06a; --unified: #b08bff; --modern: #f27aa8; --core: #ffffff;
+    --bg: #18181b; --canvas: #101012; --line: #2b2b30; --line-strong: #3f3f46;
+    --ink: #fafafa; --ink-2: #b8b8c0;
+    --solution-bg: #6c93ff29; --solution-ink: #b5c8ff;
+    --secure-bg: #3ccb8b24;   --secure-ink: #8fe6bd;
+    --web-bg: #f8a06a24;      --web-ink: #fcc9a8;
+    --unified-bg: #b08bff29;  --unified-ink: #d6c3ff;
+    --modern-bg: #f27aa829;   --modern-ink: #fabdd5;
+    --focus: #6c93ff;
+    --block: #27272a; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
+    color-scheme: dark;
+  }
+  .dark { --bg: #101012; --canvas: #0b0b0d; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.95 var(--font); text-rendering: optimizeLegibility; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; inset-inline-start: 16px; top: -100px; z-index: 10; padding: 8px 16px; border-radius: 8px; background: var(--ink); color: var(--bg); text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* Wordmark: «راوین» 800, «۳۶۰» 300 (docs/brand rule 3). */
+.wordmark { font-weight: 300; color: var(--ink-2); white-space: nowrap; line-height: 1.3; }
+.wordmark b { font-weight: 800; color: var(--ink); }
+
+/* The official mark (docs/brand/svg/mark), inline so it follows the theme. Not redrawn. */
+.mark { fill: none; stroke-width: 9; stroke-linecap: round; }
+.mark .a1 { stroke: var(--solution); } .mark .a2 { stroke: var(--secure); } .mark .a3 { stroke: var(--web); }
+.mark .a4 { stroke: var(--unified); } .mark .a5 { stroke: var(--modern); }
+.mark .core { fill: var(--core); stroke: none; }
+
+/* ---------------------------------------------------------------- top */
+.top { background: var(--bg); color: var(--ink); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: max(18px, env(safe-area-inset-top)) 18px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 22px; }
+.brand .mark { width: 34px; height: 34px; }
+.nav { display: flex; gap: 4px; font-size: 15px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; white-space: nowrap; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
+.nav a:hover { color: var(--ink); background: #ffffff12; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 36px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--ink); color: var(--bg);
+  font-weight: 700; text-decoration: none; }
+.btn:hover { background: var(--ink-2); }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.link:hover { text-decoration-color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ---------------------------------------------------------------- sections */
+.section { padding-block: 104px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section h2 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.4rem); font-weight: 800; line-height: 1.5; }
+.intro { margin-top: 14px; max-width: 60ch; color: var(--ink-2); }
+
+/* One tint per brand colour: letters, icons. */
+.l1 { background: var(--solution-bg); color: var(--solution-ink); } .l2 { background: var(--secure-bg); color: var(--secure-ink); }
+.l3 { background: var(--web-bg); color: var(--web-ink); } .l4 { background: var(--unified-bg); color: var(--unified-ink); }
+.l5 { background: var(--modern-bg); color: var(--modern-ink); }
+
+/* Contact: one person, one number, the button is the number itself. */
+.contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.person { padding: 36px; border-radius: 20px; background: var(--block); color: var(--block-ink); }
+.person-name { font-size: 24px; font-weight: 800; line-height: 1.6; }
+.person-role { color: var(--block-ink-2); }
+.phone { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 24px; padding: 0 24px; border-radius: 12px;
+  background: var(--block-ink); color: var(--block); font-size: 24px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.phone:hover { opacity: .88; }
+.phone svg { width: 22px; height: 22px; flex: none; }
+.foot-phone { color: var(--ink-2); text-decoration: none; }
+.foot-phone:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------------------------------------------------------------- footer */
+.foot { background: var(--bg); color: var(--ink); padding-block: 56px max(32px, env(safe-area-inset-bottom)); }
+.foot-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px; }
+.foot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.foot-brand { display: flex; align-items: center; gap: 14px; }
+.foot-brand .mark { width: 40px; height: 40px; }
+.foot-brand .wordmark { font-size: 24px; }
+.slogan { color: var(--ink-2); font-size: 15px; }
+.latin { display: flex; align-items: center; gap: 16px; direction: ltr; color: var(--ink-2); font-size: 15px; }
+.logotype { height: 20px; width: auto; }
+.logotype .w { fill: var(--ink); } .logotype .n { fill: var(--ink-2); }
+
+/* ---------------------------------------------------------------- small screens */
+@media (width <= 860px) {
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .section { padding-block: 72px; }
+}
+/* On a phone the header keeps only the way to the capabilities; the rest is a scroll away. */
+@media (width <= 720px) {
+  .nav a:not(.nav-key) { display: none; }
+}
+@media (width <= 560px) {
+  body { font-size: 16px; }
+  .foot-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .foot-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+}

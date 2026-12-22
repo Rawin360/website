@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>راوین ۳۶۰ | نرم‌افزار خدمات مالی تحت وب</title>
-<meta name="description" content="راوین ۳۶۰ نرم‌افزار خدمات مالی تحت وب است: حسابداری، خزانه‌داری و بانک، چک، مالیات و ارزش افزوده، بودجه و دارایی ثابت در یک سامانه‌ی ماژولار که به ERP و CRM گسترش می‌یابد.">
+<meta name="description" content="راوین ۳۶۰ نرم‌افزار خدمات مالی تحت وب است: حسابداری، خزانه‌داری و چک، انبار، خرید و فروش، ارزش افزوده، دارایی ثابت، حقوق و دستمزد و تولید در یک سامانه‌ی ماژولار که به ERP و CRM گسترش می‌یابد.">
 <link rel="canonical" href="https://rawin360.ir/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#18181b">
 <meta name="color-scheme" content="light dark">
 <meta name="application-name" content="راوین ۳۶۰">
@@ -70,112 +70,20 @@
       "applicationSubCategory": "نرم‌افزار خدمات مالی",
       "operatingSystem": "Web",
       "inLanguage": "fa-IR",
-      "description": "نرم‌افزار خدمات مالی تحت وب و ماژولار: حسابداری عمومی، خزانه‌داری و بانک، دریافت و پرداخت، چک و اسناد، مالیات و ارزش افزوده، بودجه، دارایی ثابت و گزارش‌های مالی، قابل‌گسترش به ERP، منابع انسانی و CRM.",
+      "description": "نرم‌افزار خدمات مالی تحت وب و ماژولار: حسابداری، خزانه‌داری و چک، انبار، خرید و فروش، ارزش افزوده و سامانه‌ی مودیان، دارایی ثابت، حقوق و دستمزد، تولید و بهای تمام‌شده و تلفیق، قابل‌گسترش به ERP، منابع انسانی و CRM.",
       "publisher": { "@id": "https://rawin360.ir/#organization" }
     }
   ]
 }
 </script>
 
+<link rel="stylesheet" href="/assets/css/base.css">
 <style>
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("/assets/fonts/vazirmatn-subset.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Brand tokens, from the app (docs/brand, ui.css). Raw brand colours are for the mark and dots; coloured text uses the *-ink tokens. */
-:root {
-  --solution: #4f7bf7; --secure: #2fb57a; --web: #f5904b; --unified: #9a6bf2; --modern: #ec5b92; --core: #18181b;
-  --bg: #ffffff; --canvas: #f7f7f8; --line: #e4e4e7; --line-strong: #d4d4d8;
-  --ink: #18181b; --ink-2: #52525b;
-  --solution-bg: #4f7bf721; --solution-ink: #2747a8;
-  --secure-bg: #2fb57a21;   --secure-ink: #17694a;
-  --web-bg: #f5904b26;      --web-ink: #93460f;
-  --unified-bg: #9a6bf224;  --unified-ink: #5b34b8;
-  --modern-bg: #ec5b9224;   --modern-ink: #a02459;
-  --focus: #4f7bf7;
-  --block: #18181b; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
-  --font: "Vazirmatn", Tahoma, sans-serif;
-  --wrap: 1120px;
-  --gutter: max(16px, env(safe-area-inset-right), env(safe-area-inset-left));
-  color-scheme: light;
-}
-.dark {
-  --solution: #6c93ff; --secure: #3ccb8b; --web: #f8a06a; --unified: #b08bff; --modern: #f27aa8; --core: #ffffff;
-  --bg: #18181b; --canvas: #101012; --line: #2b2b30; --line-strong: #3f3f46;
-  --ink: #fafafa; --ink-2: #b8b8c0;
-  --solution-bg: #6c93ff29; --solution-ink: #b5c8ff;
-  --secure-bg: #3ccb8b24;   --secure-ink: #8fe6bd;
-  --web-bg: #f8a06a24;      --web-ink: #fcc9a8;
-  --unified-bg: #b08bff29;  --unified-ink: #d6c3ff;
-  --modern-bg: #f27aa829;   --modern-ink: #fabdd5;
-  --focus: #6c93ff;
-  --block: #27272a; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --solution: #6c93ff; --secure: #3ccb8b; --web: #f8a06a; --unified: #b08bff; --modern: #f27aa8; --core: #ffffff;
-    --bg: #18181b; --canvas: #101012; --line: #2b2b30; --line-strong: #3f3f46;
-    --ink: #fafafa; --ink-2: #b8b8c0;
-    --solution-bg: #6c93ff29; --solution-ink: #b5c8ff;
-    --secure-bg: #3ccb8b24;   --secure-ink: #8fe6bd;
-    --web-bg: #f8a06a24;      --web-ink: #fcc9a8;
-    --unified-bg: #b08bff29;  --unified-ink: #d6c3ff;
-    --modern-bg: #f27aa829;   --modern-ink: #fabdd5;
-    --focus: #6c93ff;
-    --block: #27272a; --block-ink: #fafafa; --block-ink-2: #b8b8c0;
-    color-scheme: dark;
-  }
-  .dark { --bg: #101012; --canvas: #0b0b0d; }
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.95 var(--font); text-rendering: optimizeLegibility; }
-h1, h2, h3, p, ul { margin: 0; }
-ul { padding: 0; list-style: none; }
-a { color: inherit; }
-svg { display: block; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-.skip { position: absolute; inset-inline-start: 16px; top: -100px; z-index: 10; padding: 8px 16px; border-radius: 8px; background: var(--ink); color: var(--bg); text-decoration: none; }
-.skip:focus { top: 12px; }
-
-/* Wordmark: «راوین» 800, «۳۶۰» 300 (docs/brand rule 3). */
-.wordmark { font-weight: 300; color: var(--ink-2); white-space: nowrap; line-height: 1.3; }
-.wordmark b { font-weight: 800; color: var(--ink); }
-
-/* The official mark (docs/brand/svg/mark), inline so it follows the theme. Not redrawn. */
-.mark { fill: none; stroke-width: 9; stroke-linecap: round; }
-.mark .a1 { stroke: var(--solution); } .mark .a2 { stroke: var(--secure); } .mark .a3 { stroke: var(--web); }
-.mark .a4 { stroke: var(--unified); } .mark .a5 { stroke: var(--modern); }
-.mark .core { fill: var(--core); stroke: none; }
-
-/* ---------------------------------------------------------------- top */
-.top { background: var(--bg); color: var(--ink); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: max(18px, env(safe-area-inset-top)) 18px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 22px; }
-.brand .mark { width: 34px; height: 34px; }
-.nav { display: flex; gap: 4px; font-size: 15px; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; white-space: nowrap; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
-.nav a:hover { color: var(--ink); background: #ffffff12; }
-
+/* Only this page; the shared part is /assets/css/base.css. */
 .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 48px; padding-block: 56px 104px; }
 .hero h1 { font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.75rem); font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; text-wrap: balance; }
 .hero h1 .deg { font-weight: 300; color: var(--ink-2); white-space: nowrap; }
 .lead { margin-top: 24px; max-width: 56ch; color: var(--ink-2); font-size: 19px; line-height: 2; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 36px; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--ink); color: var(--bg);
-  font-weight: 700; text-decoration: none; }
-.btn:hover { background: var(--ink-2); }
-.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500;
-  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 8px; text-decoration-thickness: 2px; }
-.link:hover { text-decoration-color: var(--ink); }
-
 /* The one moment of motion: the ring draws itself once, arc by arc, in the order of the name. */
 .hero-ring { justify-self: center; width: min(100%, 400px); aspect-ratio: 1; }
 .hero-ring .mark { width: 100%; height: 100%; }
@@ -185,7 +93,6 @@ svg { display: block; }
   .hero-ring .a2 { animation-delay: .12s; } .hero-ring .a3 { animation-delay: .24s; }
   .hero-ring .a4 { animation-delay: .36s; } .hero-ring .a5 { animation-delay: .48s; }
   .hero-ring .core { opacity: 0; transform: scale(.4) rotate(-45deg); animation: core .6s cubic-bezier(.3, 1.4, .5, 1) .95s forwards; }
-  html { scroll-behavior: smooth; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes core { to { opacity: 1; transform: none; } }
@@ -209,11 +116,6 @@ svg { display: block; }
 .ring-note svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
 
 /* ---------------------------------------------------------------- sections */
-.section { padding-block: 104px; }
-.section + .section { border-top: 1px solid var(--line); }
-.section h2 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.4rem); font-weight: 800; line-height: 1.5; }
-.intro { margin-top: 14px; max-width: 60ch; color: var(--ink-2); }
-
 /* Five letters, five principles: the ring with its letters, and the list. Pointing at a principle lights its arc. */
 .principles { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; margin-top: 56px; }
 .letters-ring { justify-self: center; width: min(100%, 380px); }
@@ -225,9 +127,6 @@ svg { display: block; }
 .plist li { display: flex; align-items: center; gap: 18px; padding: 14px 16px; border-radius: 14px; transition: background-color .2s; }
 .plist li:hover { background: var(--canvas); }
 .letter { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-size: 24px; font-weight: 800; line-height: 1; }
-.l1 { background: var(--solution-bg); color: var(--solution-ink); } .l2 { background: var(--secure-bg); color: var(--secure-ink); }
-.l3 { background: var(--web-bg); color: var(--web-ink); } .l4 { background: var(--unified-bg); color: var(--unified-ink); }
-.l5 { background: var(--modern-bg); color: var(--modern-ink); }
 .plist h3 { font-size: 20px; font-weight: 800; line-height: 1.6; }
 .plist p { color: var(--ink-2); font-size: 16px; line-height: 1.8; }
 .principles:has(.plist li:hover) .letters-ring .arc, .principles:has(.plist li:hover) .letters-ring text { opacity: .18; }
@@ -264,6 +163,8 @@ svg { display: block; }
 .core-block h3, .more-block h3 { font-size: 18px; font-weight: 800; }
 .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 4px 24px; margin-top: 20px; }
 .mods li { display: flex; align-items: center; gap: 12px; padding-block: 8px; font-size: 17px; }
+.mods a { text-decoration: underline; text-decoration-color: #ffffff3d; text-underline-offset: 7px; }
+.mods a:hover { text-decoration-color: currentColor; }
 .mods li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--solution)); }
 .mods li:nth-child(5n+2) { --c: var(--secure); } .mods li:nth-child(5n+3) { --c: var(--web); }
 .mods li:nth-child(5n+4) { --c: var(--unified); } .mods li:nth-child(5n+5) { --c: var(--modern); }
@@ -271,30 +172,6 @@ svg { display: block; }
 .more-block .mods { grid-template-columns: 1fr; }
 .more-block .mods li::before { background: transparent; border: 2px solid var(--ink-2); }
 .note { margin-top: 28px; max-width: 70ch; color: var(--ink-2); }
-
-/* Contact: one person, one number, the button is the number itself. */
-.contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; }
-.person { padding: 36px; border-radius: 20px; background: var(--block); color: var(--block-ink); }
-.person-name { font-size: 24px; font-weight: 800; line-height: 1.6; }
-.person-role { color: var(--block-ink-2); }
-.phone { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 24px; padding: 0 24px; border-radius: 12px;
-  background: var(--block-ink); color: var(--block); font-size: 24px; font-weight: 800; text-decoration: none; white-space: nowrap; }
-.phone:hover { opacity: .88; }
-.phone svg { width: 22px; height: 22px; flex: none; }
-.foot-phone { color: var(--ink-2); text-decoration: none; }
-.foot-phone:hover { color: var(--ink); text-decoration: underline; }
-
-/* ---------------------------------------------------------------- footer */
-.foot { background: var(--bg); color: var(--ink); padding-block: 56px max(32px, env(safe-area-inset-bottom)); }
-.foot-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px; }
-.foot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding-top: 24px; border-top: 1px solid var(--line); }
-.foot-brand { display: flex; align-items: center; gap: 14px; }
-.foot-brand .mark { width: 40px; height: 40px; }
-.foot-brand .wordmark { font-size: 24px; }
-.slogan { color: var(--ink-2); font-size: 15px; }
-.latin { display: flex; align-items: center; gap: 16px; direction: ltr; color: var(--ink-2); font-size: 15px; }
-.logotype { height: 20px; width: auto; }
-.logotype .w { fill: var(--ink); } .logotype .n { fill: var(--ink-2); }
 
 /* ---------------------------------------------------------------- small screens */
 @media (width <= 860px) {
@@ -304,18 +181,10 @@ svg { display: block; }
   .letters-ring { width: min(80vw, 300px); }
   .commit { grid-template-columns: minmax(0, 1fr); }
   .scope { grid-template-columns: minmax(0, 1fr); }
-  .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ai-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ai-visual { width: min(72vw, 300px); grid-row: 1; }
-  .section { padding-block: 72px; }
-}
-@media (width <= 720px) {
-  .nav { display: none; }
 }
 @media (width <= 560px) {
-  body { font-size: 16px; }
-  .foot-main { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .foot-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
   .lead, .ai-lead { font-size: 17px; }
   .core-block, .more-block { padding: 24px; }
   .plist li { padding-inline: 8px; }
@@ -331,11 +200,11 @@ svg { display: block; }
       <svg class="mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="a1" d="M50.5 12.1 A36 36 0 0 1 81.4 34.5"/><path class="a2" d="M82.9 39.3 A36 36 0 0 1 71.1 75.6"/><path class="a3" d="M67.1 78.5 A36 36 0 0 1 28.9 78.5"/><path class="a4" d="M24.9 75.6 A36 36 0 0 1 13.1 39.3"/><path class="a5" d="M14.6 34.5 A36 36 0 0 1 45.5 12.1"/><path class="core" d="M48 31 C49.6 43 53 46.4 65 48 C53 49.6 49.6 53 48 65 C46.4 53 43 49.6 31 48 C43 46.4 46.4 43 48 31 Z"/></svg>
       <span class="wordmark"><b>راوین</b> ۳۶۰</span>
     </a>
-    <nav class="nav" aria-label="بخش‌های صفحه">
+    <nav class="nav" aria-label="بخش‌های سایت">
+      <a class="nav-key" href="/features/">قابلیت‌ها</a>
       <a href="#principles">پنج اصل</a>
       <a href="#ai">هوش مصنوعی</a>
       <a href="#commitments">پایبندی‌ها</a>
-      <a href="#scope">خدمات مالی</a>
       <a href="#contact">تماس و مشاوره</a>
     </nav>
   </div>
@@ -346,7 +215,7 @@ svg { display: block; }
       <p class="lead">راوین ۳۶۰ نرم‌افزار خدمات مالی تحت وب است. هر شرکت با ماژول‌هایی که لازم دارد شروع می‌کند و با رشد کارش، بخش‌های دیگر را به همان سامانه می‌افزاید.</p>
       <div class="actions">
         <a class="btn" href="#contact">تماس و مشاوره</a>
-        <a class="link" href="#principles">پنج اصل راوین</a>
+        <a class="link" href="/features/">قابلیت‌های راوین ۳۶۰</a>
       </div>
     </div>
     <div>
@@ -437,28 +306,34 @@ svg { display: block; }
         <div class="core-block">
           <h3>هسته‌ی مالی</h3>
           <ul class="mods">
-            <li>حسابداری عمومی</li>
-            <li>خزانه‌داری و بانک</li>
-            <li>دریافت و پرداخت</li>
-            <li>چک و اسناد</li>
-            <li>مالیات و ارزش افزوده</li>
-            <li>بودجه</li>
-            <li>دارایی ثابت</li>
-            <li>گزارش‌های مالی</li>
+            <li><a href="/features/accounting/">حسابداری</a></li>
+            <li><a href="/features/treasury/">خزانه‌داری، بانک و چک</a></li>
+            <li><a href="/features/inventory/">انبار</a></li>
+            <li><a href="/features/sales-purchase/">خرید و فروش</a></li>
+            <li><a href="/features/tax-moodian/">ارزش افزوده و مودیان</a></li>
+            <li><a href="/features/fixed-assets/">دارایی ثابت</a></li>
+            <li><a href="/features/payroll/">حقوق و دستمزد</a></li>
+            <li><a href="/features/production/">تولید و بهای تمام‌شده</a></li>
+            <li><a href="/features/consolidation/">تلفیق شرکت‌ها و شعبه‌ها</a></li>
           </ul>
         </div>
         <div class="more-block">
           <h3>افزوده به همین هسته</h3>
           <ul class="mods">
+            <li>بودجه</li>
             <li>ERP</li>
             <li>منابع انسانی</li>
             <li>CRM</li>
           </ul>
         </div>
       </div>
-      <p class="note">این بخش‌ها مرحله‌به‌مرحله عرضه می‌شوند. ماژول‌های فعال هر شرکت را لایسنس همان شرکت تعیین می‌کند.</p>
+      <p class="note">ماژول‌های فعال هر شرکت را لایسنس همان شرکت تعیین می‌کند. بودجه، ERP، منابع انسانی و CRM هنوز عرضه نشده‌اند و مرحله‌به‌مرحله افزوده می‌شوند.</p>
+      <div class="actions">
+        <a class="btn" href="/features/">همه‌ی قابلیت‌های راوین ۳۶۰</a>
+      </div>
     </div>
   </section>
+
   <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
       <div>
