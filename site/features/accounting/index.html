@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نرم‌افزار حسابداری تحت وب؛ سند، تراز، صورت‌های مالی | راوین ۳۶۰</title>
-<meta name="description" content="حسابداری راوین ۳۶۰: کدینگ با سه تفصیل، سند پیش‌نویس تا قطعی، تراز شش‌ستونی، صورت‌های مالی، تسعیر ارز، پایان سال مرحله‌ای و سند خودکار از خزانه، انبار، فروش و حقوق.">
+<meta name="description" content="حسابداری راوین ۳۶۰: کدینگ با سه تفصیل، تأیید چندمرحله‌ای سند، سند تکرارشونده و معکوس، ورود از Excel، تراز شش‌ستونی، سود و زیان شعبه‌ها، تسعیر ارز و پایان سال.">
 <link rel="canonical" href="https://rawin360.ir/features/accounting/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="راوین ۳۶۰">
 <meta property="og:url" content="https://rawin360.ir/features/accounting/">
 <meta property="og:title" content="نرم‌افزار حسابداری تحت وب؛ سند، تراز، صورت‌های مالی | راوین ۳۶۰">
-<meta property="og:description" content="حسابداری راوین ۳۶۰: کدینگ با سه تفصیل، سند پیش‌نویس تا قطعی، تراز شش‌ستونی، صورت‌های مالی، تسعیر ارز، پایان سال مرحله‌ای و سند خودکار از خزانه، انبار، فروش و حقوق.">
+<meta property="og:description" content="حسابداری راوین ۳۶۰: کدینگ با سه تفصیل، تأیید چندمرحله‌ای سند، سند تکرارشونده و معکوس، ورود از Excel، تراز شش‌ستونی، سود و زیان شعبه‌ها، تسعیر ارز و پایان سال.">
 <meta property="og:image" content="https://rawin360.ir/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
       "@id": "https://rawin360.ir/features/accounting/#page",
       "url": "https://rawin360.ir/features/accounting/",
       "name": "نرم‌افزار حسابداری تحت وب؛ سند، تراز، صورت‌های مالی",
-      "description": "حسابداری راوین ۳۶۰: کدینگ با سه تفصیل، سند پیش‌نویس تا قطعی، تراز شش‌ستونی، صورت‌های مالی، تسعیر ارز، پایان سال مرحله‌ای و سند خودکار از خزانه، انبار، فروش و حقوق.",
+      "description": "حسابداری راوین ۳۶۰: کدینگ با سه تفصیل، تأیید چندمرحله‌ای سند، سند تکرارشونده و معکوس، ورود از Excel، تراز شش‌ستونی، سود و زیان شعبه‌ها، تسعیر ارز و پایان سال.",
       "inLanguage": "fa-IR",
       "isPartOf": {
         "@id": "https://rawin360.ir/#website"
@@ -100,6 +100,14 @@
             "@type": "Answer",
             "text": "بله. ارزها و نرخ‌ها را خود شرکت تعریف می‌کند. اگر برای یک روز نرخی نباشد یا نرخ کهنه باشد، برنامه همین را می‌گوید و عددی حدس نمی‌زند."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "تأیید سند اجباری است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نه. تأیید چندمرحله‌ای تا وقتی مدیر مالی آن را در تنظیمات روشن نکند خاموش است. پس از روشن شدن هم می‌شود فقط برای نوع‌ها یا مبلغ‌های مشخص لازم باشد."
+          }
         }
       ]
     }
@@ -130,7 +138,7 @@
     <h1>نرم‌افزار حسابداری تحت وب</h1>
     <p class="page-lead">از کدینگ و ثبت سند تا ترازنامه و بستن سال، در مرورگر. سند خزانه، انبار، فروش، دارایی، حقوق و تولید را خود برنامه می‌سازد و حسابدار همان کار را دوباره وارد نمی‌کند.</p>
     <p class="for-whom"><b>برای چه کسی:</b> حسابدار سند موقت می‌زند، مدیر مالی قطعی می‌کند و صورت‌ها را می‌گیرد، مدیرعامل گزارش می‌بیند و بایگانی را تأیید می‌کند.</p>
-    <ul class="toc"><li><a href="#coding">کدینگ حساب‌ها</a></li><li><a href="#voucher">سند حسابداری</a></li><li><a href="#reports">تراز و گزارش حساب‌ها</a></li><li><a href="#statements">صورت‌های مالی</a></li><li><a href="#legal">دفاتر قانونی و الکترونیکی</a></li><li><a href="#year-end">پایان سال و تسعیر ارز</a></li><li><a href="#faq">پرسش‌های رایج</a></li></ul>
+    <ul class="toc"><li><a href="#coding">کدینگ حساب‌ها</a></li><li><a href="#voucher">سند حسابداری</a></li><li><a href="#control">تأیید و کنترل سند</a></li><li><a href="#repeat">الگو، تکرار و ورود از فایل</a></li><li><a href="#reports">تراز و گزارش حساب‌ها</a></li><li><a href="#statements">صورت‌های مالی</a></li><li><a href="#branches">شعبه و بستن ماه</a></li><li><a href="#legal">دفاتر قانونی و الکترونیکی</a></li><li><a href="#year-end">پایان سال و تسعیر ارز</a></li><li><a href="#faq">پرسش‌های رایج</a></li></ul>
   </div>
 </header>
 
@@ -156,21 +164,49 @@
         <div><dt>پیوست و چاپ</dt><dd>فایل مدرک به سند پیوست می‌شود و سند با قالب و نشان شرکت چاپ می‌شود.</dd></div>
       </dl>
     </section>
+    <section class="group" id="control" aria-labelledby="control-title">
+      <div><h2 id="control-title">تأیید و کنترل سند</h2><p class="group-note">هر کدام را مدیر مالی در تنظیمات روشن یا خاموش می‌کند.</p></div>
+      <dl class="items">
+        <div><dt>تأیید چندمرحله‌ای</dt><dd>سند پیش از قطعی شدن از یک یا چند نفر تأیید می‌گیرد. قاعده را بر پایه‌ی نوع سند و مبلغ می‌نویسید و ثبت‌کننده سند خودش را تأیید نمی‌کند.</dd></div>
+        <div><dt>پیوست اجباری</dt><dd>برای همه‌ی سندهای دستی، نوع‌های مشخص یا مبلغ‌های بالاتر از یک حد. بی مدرک، سند قطعی نمی‌شود.</dd></div>
+        <div><dt>هشدار سند تکراری</dt><dd>اگر سندی با همان حساب‌ها و مبلغ‌ها پیش‌تر ثبت شده باشد، برنامه می‌پرسد. فاصله‌ی روزها را شرکت تعیین می‌کند.</dd></div>
+        <div><dt>نوع سند دلخواه</dt><dd>با شرح پیشنهادی، حساب‌های مجاز و در صورت نیاز شماره‌ی جدا کنار شماره‌ی سند.</dd></div>
+      </dl>
+    </section>
+    <section class="group" id="repeat" aria-labelledby="repeat-title">
+      <div><h2 id="repeat-title">الگو، تکرار و ورود از فایل</h2></div>
+      <dl class="items">
+        <div><dt>الگوی سند</dt><dd>سندی را که زیاد می‌زنید با مبلغ یا بی مبلغ نگه می‌دارید و سند تازه را از روی آن شروع می‌کنید.</dd></div>
+        <div><dt>سند تکرارشونده</dt><dd>ماهانه، سه‌ماهه یا سالانه؛ مثل اجاره. در روزش پیش‌نویس ساخته می‌شود و ثبتش با حسابدار است.</dd></div>
+        <div><dt>سند معکوس</dt><dd>برگشت یک سند قطعی با یک دستور ساخته می‌شود، حتی وقتی دوره‌ی سند اصلی بسته است.</dd></div>
+        <div><dt>ورود سند از Excel و CSV</dt><dd>تا ۵۰۰۰ ردیف در هر فایل. پیش‌نمایش، ایراد هر ردیف را می‌گوید و سندها پیش‌نویس وارد می‌شوند.</dd></div>
+      </dl>
+    </section>
     <section class="group" id="reports" aria-labelledby="reports-title">
       <div><h2 id="reports-title">تراز و گزارش حساب‌ها</h2><p class="group-note">از هر عدد تا خود سند می‌شود رفت.</p></div>
       <dl class="items">
         <div><dt>تراز دو، چهار و شش‌ستونی</dt><dd>در هر سطح کدینگ و به تفکیک تفصیل، مرکز هزینه و پروژه.</dd></div>
         <div><dt>گردش حساب و دفتر روزنامه</dt><dd>گردش هر حساب با مانده‌ی پس از هر ردیف، و روزنامه‌ی یک بازه.</dd></div>
         <div><dt>چاپ، Excel و CSV</dt><dd>خروجی همان فیلتری را دارد که روی صفحه گذاشته‌اید.</dd></div>
+        <div><dt>گزارش زمان‌بندی‌شده</dt><dd>تراز آزمایشی و سود و زیان هر روز، هفته یا ماه خودشان ساخته می‌شوند.</dd></div>
       </dl>
     </section>
     <section class="group" id="statements" aria-labelledby="statements-title">
       <div><h2 id="statements-title">صورت‌های مالی</h2><p class="group-note">از روی همان سندها، بی کاربرگ جدا.</p></div>
       <dl class="items">
         <div><dt>ترازنامه</dt><dd>دارایی، بدهی و حقوق مالکانه با مقایسه‌ی پایان سال قبل.</dd></div>
-        <div><dt>سود و زیان</dt><dd>یک دوره، ماه‌به‌ماه، یا کنار همان بازه در سال قبل.</dd></div>
+        <div><dt>سود و زیان مرحله‌ای</dt><dd>سود ناخالص، عملیاتی، پیش از مالیات و خالص؛ برای یک دوره، ماه‌به‌ماه، یا کنار دوره‌ی پیش و سال قبل.</dd></div>
         <div><dt>جریان وجوه نقد</dt><dd>روش مستقیم، غیرمستقیم یا هر دو، با نگاشت قابل ویرایش حساب‌ها به سطرها.</dd></div>
         <div><dt>تغییرات حقوق مالکانه</dt><dd>مانده‌ی اول، سود دوره، تغییرات دیگر و مانده‌ی پایان برای هر حساب.</dd></div>
+      </dl>
+    </section>
+    <section class="group" id="branches" aria-labelledby="branches-title">
+      <div><h2 id="branches-title">شعبه و بستن ماه</h2></div>
+      <dl class="items">
+        <div><dt>شعبه روی ردیف سند</dt><dd>ترازها، گردش حساب‌ها و صورت‌های مالی را برای هر شعبه جدا می‌بینید.</dd></div>
+        <div><dt>سود و زیان شعبه‌ها</dt><dd>یک ستون برای هر شعبه و جمع کل در آخر. آنچه شعبه ندارد ستون خودش را دارد.</dd></div>
+        <div><dt>حساب فی‌مابین شعبه‌ها</dt><dd>اگر سندی در هر شعبه تراز نباشد، شرکت تعیین می‌کند پذیرفته شود، رد شود یا ردیف فی‌مابین خودکار بگیرد.</dd></div>
+        <div><dt>دوره‌ی ماهانه</dt><dd>باز، در حال بررسی یا بسته. پیش از بستن ماه، کارهای مانده‌ی هر بخش فهرست می‌شود.</dd></div>
       </dl>
     </section>
     <section class="group" id="legal" aria-labelledby="legal-title">
@@ -198,6 +234,8 @@
         <div><dt><a href="/features/treasury/">خزانه‌داری و چک</a></dt><dd>هر دریافت، پرداخت و گام چک سند خودش را دارد.</dd></div>
         <div><dt><a href="/features/payroll/">حقوق و دستمزد</a></dt><dd>ماه حقوق به تفکیک نفر و مرکز هزینه سند می‌خورد.</dd></div>
         <div><dt><a href="/features/consolidation/">تلفیق و تجمیع</a></dt><dd>گزارش یک‌جای چند شرکت از همین حساب‌ها ساخته می‌شود.</dd></div>
+        <div><dt><a href="/features/budgeting/">بودجه‌بندی</a></dt><dd>هزینه هنگام ثبت سند با بودجه سنجیده می‌شود.</dd></div>
+        <div><dt><a href="/features/projects/">پروژه و قرارداد</a></dt><dd>صورت‌وضعیت‌ها سند خودکار دارند.</dd></div>
       </dl>
     </section>
     <section class="group" id="faq" aria-labelledby="faq-title">
@@ -215,6 +253,10 @@
           <h3>برنامه سند ارزی می‌پذیرد؟</h3>
           <p>بله. ارزها و نرخ‌ها را خود شرکت تعریف می‌کند. اگر برای یک روز نرخی نباشد یا نرخ کهنه باشد، برنامه همین را می‌گوید و عددی حدس نمی‌زند.</p>
         </div>
+        <div>
+          <h3>تأیید سند اجباری است؟</h3>
+          <p>نه. تأیید چندمرحله‌ای تا وقتی مدیر مالی آن را در تنظیمات روشن نکند خاموش است. پس از روشن شدن هم می‌شود فقط برای نوع‌ها یا مبلغ‌های مشخص لازم باشد.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -223,10 +265,11 @@
     <div class="wrap">
       <h2 id="more-title">بخش‌های دیگر راوین ۳۶۰</h2>
       <ul class="near">
+        <li><a href="/features/budgeting/"><span class="ico l5" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>بودجه‌بندی</a></li>
+        <li><a href="/features/projects/"><span class="ico l1" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>پروژه و قرارداد</a></li>
         <li><a href="/features/inventory/"><span class="ico l3" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>انبار</a></li>
         <li><a href="/features/sales-purchase/"><span class="ico l4" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></span>خرید و فروش</a></li>
         <li><a href="/features/tax-moodian/"><span class="ico l5" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>ارزش افزوده و مودیان</a></li>
-        <li><a href="/features/fixed-assets/"><span class="ico l1" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M12 6h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/><path d="M8 6h.01"/><path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg></span>دارایی ثابت</a></li>
         <li><a href="/features/">همه‌ی قابلیت‌ها</a></li>
       </ul>
     </div>

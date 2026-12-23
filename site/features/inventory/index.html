@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نرم‌افزار انبارداری و کاردکس کالا | راوین ۳۶۰</title>
-<meta name="description" content="نرم‌افزار انبار راوین ۳۶۰: رسید، حواله، انتقال و کاردکس، سریال، بچ و تاریخ انقضا، میانگین موزون، FIFO و LIFO، انبارگردانی، قفسه، بارکد و کالای امانی.">
+<meta name="description" content="نرم‌افزار انبار راوین ۳۶۰: رسید، حواله و کاردکس، نقطه‌ی سفارش و کالای راکد، سریال، بچ و تاریخ انقضا، میانگین موزون، FIFO و LIFO، انبارگردانی، بارکد و کالای امانی.">
 <link rel="canonical" href="https://rawin360.ir/features/inventory/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="راوین ۳۶۰">
 <meta property="og:url" content="https://rawin360.ir/features/inventory/">
 <meta property="og:title" content="نرم‌افزار انبارداری و کاردکس کالا | راوین ۳۶۰">
-<meta property="og:description" content="نرم‌افزار انبار راوین ۳۶۰: رسید، حواله، انتقال و کاردکس، سریال، بچ و تاریخ انقضا، میانگین موزون، FIFO و LIFO، انبارگردانی، قفسه، بارکد و کالای امانی.">
+<meta property="og:description" content="نرم‌افزار انبار راوین ۳۶۰: رسید، حواله و کاردکس، نقطه‌ی سفارش و کالای راکد، سریال، بچ و تاریخ انقضا، میانگین موزون، FIFO و LIFO، انبارگردانی، بارکد و کالای امانی.">
 <meta property="og:image" content="https://rawin360.ir/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
       "@id": "https://rawin360.ir/features/inventory/#page",
       "url": "https://rawin360.ir/features/inventory/",
       "name": "نرم‌افزار انبارداری و کاردکس کالا",
-      "description": "نرم‌افزار انبار راوین ۳۶۰: رسید، حواله، انتقال و کاردکس، سریال، بچ و تاریخ انقضا، میانگین موزون، FIFO و LIFO، انبارگردانی، قفسه، بارکد و کالای امانی.",
+      "description": "نرم‌افزار انبار راوین ۳۶۰: رسید، حواله و کاردکس، نقطه‌ی سفارش و کالای راکد، سریال، بچ و تاریخ انقضا، میانگین موزون، FIFO و LIFO، انبارگردانی، بارکد و کالای امانی.",
       "inLanguage": "fa-IR",
       "isPartOf": {
         "@id": "https://rawin360.ir/#website"
@@ -92,6 +92,14 @@
             "@type": "Answer",
             "text": "روش برای هر سال مالی انتخاب می‌شود، از ابتدای همان سال اعمال می‌شود و دلیل می‌خواهد. پیش از انتخاب، نتیجه‌ی روش‌ها کنار هم نشان داده می‌شود."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "برنامه می‌گوید چه کالایی را باید سفارش داد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. برای هر کالا در هر انبار حداقل، نقطه‌ی سفارش و حداکثر می‌نویسید. کالاهای رسیده به نقطه‌ی سفارش با مقدار پیشنهادی فهرست می‌شوند."
+          }
         }
       ]
     }
@@ -122,7 +130,7 @@
     <h1>نرم‌افزار انبار و موجودی کالا</h1>
     <p class="page-lead">کالا کجاست، چقدر است و چقدر می‌ارزد. انباردار فقط مقدار را می‌نویسد و کسی که مجوزش را دارد آن را ریالی می‌کند.</p>
     <p class="for-whom"><b>برای چه کسی:</b> انباردار، مسئول بازرگانی و حسابدار انبار. هر کاربر را می‌شود به انبارهای خودش محدود کرد.</p>
-    <ul class="toc"><li><a href="#documents">رسید، حواله و انتقال</a></li><li><a href="#valuation">روش‌های قیمت‌گذاری موجودی</a></li><li><a href="#tracking">سریال، بچ و تاریخ انقضا</a></li><li><a href="#stocktaking">انبارگردانی</a></li><li><a href="#places">قفسه، بارکد و کالای امانی</a></li><li><a href="#faq">پرسش‌های رایج</a></li></ul>
+    <ul class="toc"><li><a href="#documents">رسید، حواله و انتقال</a></li><li><a href="#valuation">روش‌های قیمت‌گذاری موجودی</a></li><li><a href="#tracking">سریال، بچ و تاریخ انقضا</a></li><li><a href="#levels">حد موجودی و کالای راکد</a></li><li><a href="#stocktaking">انبارگردانی</a></li><li><a href="#places">قفسه، بارکد و کالای امانی</a></li><li><a href="#faq">پرسش‌های رایج</a></li></ul>
   </div>
 </header>
 
@@ -137,6 +145,7 @@
         <div><dt>کاردکس</dt><dd>همه‌ی گردش‌های هر کالا با مانده‌ی پس از هر ردیف.</dd></div>
         <div><dt>درخواست کالا از انبار</dt><dd>واحدها درخواست می‌دهند، با گردش کار تأیید می‌شود و حواله تا سقف تأییدشده صادر می‌شود.</dd></div>
         <div><dt>موجودی منفی</dt><dd>به‌طور پیش‌فرض ممکن نیست. شرکت می‌تواند برای کالاها و انبارهای مشخص اجازه بدهد.</dd></div>
+        <div><dt>رسید از روی سفارش خرید</dt><dd>کالا و مانده‌ی سفارش در فرم رسید می‌آید و اختلاف با سفارش گفته می‌شود.</dd></div>
       </dl>
     </section>
     <section class="group" id="valuation" aria-labelledby="valuation-title">
@@ -157,6 +166,15 @@
         <div><dt>بچ و انقضا</dt><dd>بچ با نزدیک‌ترین انقضا اول پیشنهاد می‌شود و فروش از بچ منقضی رد می‌شود.</dd></div>
         <div><dt>ردیابی</dt><dd>جای فعلی و همه‌ی سندهای یک سریال یا بچ در یک صفحه.</dd></div>
         <div><dt>هشدار انقضا</dt><dd>فهرست بچ‌هایی که تا چند روز دیگر منقضی می‌شوند.</dd></div>
+      </dl>
+    </section>
+    <section class="group" id="levels" aria-labelledby="levels-title">
+      <div><h2 id="levels-title">حد موجودی و کالای راکد</h2><p class="group-note">برای هر کالا در هر انبار.</p></div>
+      <dl class="items">
+        <div><dt>حداقل، حداکثر و نقطه‌ی سفارش</dt><dd>موجودی که از مرز بگذرد، یک بار در زنگ برنامه خبر می‌دهد.</dd></div>
+        <div><dt>پیشنهاد مقدار سفارش</dt><dd>آنچه در راه خرید است از پیشنهاد کم می‌شود. با ماژول خرید و فروش، درخواست خرید همه‌ی کسری‌ها یک‌جا ساخته می‌شود.</dd></div>
+        <div><dt>کالای کم‌گردش و راکد</dt><dd>بر پایه‌ی روزهای گذشته از آخرین خروج. مرز روزها را شرکت تعیین می‌کند.</dd></div>
+        <div><dt>گردش موجودی</dt><dd>گردش هر کالا در دوره و ارزش آن، برای کسی که مجوز دیدن بها را دارد.</dd></div>
       </dl>
     </section>
     <section class="group" id="stocktaking" aria-labelledby="stocktaking-title">
@@ -184,7 +202,7 @@
     <section class="group" id="together" aria-labelledby="together-title">
       <div><h2 id="together-title">کنار بخش‌های دیگر</h2></div>
       <dl class="items">
-        <div><dt><a href="/features/sales-purchase/">خرید و فروش</a></dt><dd>صورتحساب از روی رسید و حواله‌ی انبار صادر می‌شود.</dd></div>
+        <div><dt><a href="/features/sales-purchase/">خرید و فروش</a></dt><dd>صورتحساب از روی رسید و حواله صادر می‌شود و کسری انبار به درخواست خرید تبدیل می‌شود.</dd></div>
         <div><dt><a href="/features/production/">تولید و بهای تمام‌شده</a></dt><dd>مواد با حواله به تولید می‌رود و محصول با رسید برمی‌گردد.</dd></div>
         <div><dt><a href="/features/accounting/">حسابداری</a></dt><dd>سند موجودی و بهای تمام‌شده خودکار است.</dd></div>
       </dl>
@@ -200,6 +218,10 @@
           <h3>بعد از شروع سال می‌شود روش قیمت‌گذاری را عوض کرد؟</h3>
           <p>روش برای هر سال مالی انتخاب می‌شود، از ابتدای همان سال اعمال می‌شود و دلیل می‌خواهد. پیش از انتخاب، نتیجه‌ی روش‌ها کنار هم نشان داده می‌شود.</p>
         </div>
+        <div>
+          <h3>برنامه می‌گوید چه کالایی را باید سفارش داد؟</h3>
+          <p>بله. برای هر کالا در هر انبار حداقل، نقطه‌ی سفارش و حداکثر می‌نویسید. کالاهای رسیده به نقطه‌ی سفارش با مقدار پیشنهادی فهرست می‌شوند.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -208,9 +230,10 @@
     <div class="wrap">
       <h2 id="more-title">بخش‌های دیگر راوین ۳۶۰</h2>
       <ul class="near">
-        <li><a href="/features/tax-moodian/"><span class="ico l5" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>ارزش افزوده و مودیان</a></li>
+        <li><a href="/features/sales-purchase/"><span class="ico l4" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></span>خرید و فروش</a></li>
+        <li><a href="/features/production/"><span class="ico l3" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span>تولید و بهای تمام‌شده</a></li>
+        <li><a href="/features/projects/"><span class="ico l1" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>پروژه و قرارداد</a></li>
         <li><a href="/features/fixed-assets/"><span class="ico l1" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M12 6h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/><path d="M8 6h.01"/><path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg></span>دارایی ثابت</a></li>
-        <li><a href="/features/payroll/"><span class="ico l2" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>حقوق و دستمزد</a></li>
         <li><a href="/features/consolidation/"><span class="ico l4" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>تلفیق و تجمیع</a></li>
         <li><a href="/features/">همه‌ی قابلیت‌ها</a></li>
       </ul>
