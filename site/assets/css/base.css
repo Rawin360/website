@@ -126,6 +126,13 @@ svg { display: block; }
 .foot { background: var(--bg); color: var(--ink); padding-block: 56px max(32px, env(safe-area-inset-bottom)); }
 .foot-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px; }
 .foot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.foot-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding-block: 24px; border-top: 1px solid var(--line); }
+.foot-follow { font-weight: 700; }
+.foot-social ul { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The platforms' own logos in their own colours, so the tile is white in both themes. */
+.foot-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fff; }
+.foot-social a:hover { background: #d4d4d8; }
+.foot-social img { display: block; width: 24px; height: 24px; }
 .foot-brand { display: flex; align-items: center; gap: 14px; }
 .foot-brand .mark { width: 40px; height: 40px; }
 .foot-brand .wordmark { font-size: 24px; }
@@ -146,5 +153,6 @@ svg { display: block; }
 @media (width <= 560px) {
   body { font-size: 16px; }
   .foot-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .foot-social ul { display: grid; grid-template-columns: repeat(4, 44px); }
   .foot-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
 }

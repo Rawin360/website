@@ -13,6 +13,17 @@ from pathlib import Path
 
 ORIGIN = "https://rawin360.ir"
 SITE = Path(__file__).resolve().parent.parent / "site"
+# The only outside links: our own pages on other platforms, in the footer.
+OUTSIDE = {
+    "https://t.me/rawin360",
+    "https://wa.me/rawin360",
+    "https://www.instagram.com/rawin360.ir/",
+    "https://eitaa.com/rawin360",
+    "https://ble.ir/rawin360",
+    "https://rubika.ir/rawin360",
+    "https://splus.ir/rawin360",
+    "https://www.linkedin.com/company/rawin360",
+}
 errors = []
 
 
@@ -69,6 +80,8 @@ def check_link(url, link):
     if link.startswith(("tel:", "mailto:", "data:")):
         return
     link = link.removeprefix(ORIGIN) or "/"
+    if link in OUTSIDE:
+        return
     if link.startswith("http"):
         errors.append(f"{url}: outside link {link}")
         return
